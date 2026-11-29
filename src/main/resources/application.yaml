@@ -1,0 +1,36 @@
+server:
+  port: 8282
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: order-service
+              uri: lb://order-service
+              predicates:
+                - Path=/v1/order/**
+            - id: product-service
+              uri: lb://product-service
+              predicates:
+                - Path=/v1/product/**
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/v1/auth/**
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8080/realms/vti-dtn-2506/protocol/openid-connect/certs
+          issuer-uri: http://localhost:8080/realms/vti-dtn-2506
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    # Register the IP instead of the machine hostname (the hostname may not resolve from other services)
+    prefer-ip-address: true
