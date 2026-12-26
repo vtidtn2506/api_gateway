@@ -30,6 +30,7 @@ public class SecurityConfig {
                         .pathMatchers("/v1/auth/**").permitAll()
                         .pathMatchers("/v1/product/**").hasAnyAuthority("ROLE_USER","ROLE_ADMIN")
                         .pathMatchers("/v1/order/**").hasAuthority("ROLE_USER")
+                        .pathMatchers("/v1/payment/**").hasAuthority("ROLE_ADMIN")
                         .anyExchange().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))
                 .build();
